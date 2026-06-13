@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>مسابقة قطيع الاشبال</title>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+ <style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+
+margin: 0;
+  width:100%;
+  padding: 0;
+  min-height:100%;
+  overflow: hidden;
+}
+.container{
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background-image: url(images/background.png.jpeg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 5px solid #c49a2c;
+  border-radius: 28px;
+}
+body{
+  min-height:100dvh;
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+  color:white;
+}
+
+.overlay{
+  width:100%;
+  min-height:100vh;
+  background:rgba(0,0,0,0.45);
+
+  position:relative;
+  padding:clamp(18px,4vw,35px) clamp(15px,6vw,55px);
+}
+
+.top-area{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:clamp(8px,3vw,25px);
+}
+
+.logo-box{
+  width:clamp(80px,20vw,180px);
+  text-align:center;
+}
+
+.logo-box img{
+  width:clamp(60px,13vw,115px);
+  height:clamp(60px,13vw,115px);
+  object-fit:contain;
+  filter:drop-shadow(0 0 10px black);
+}
+
+.logo-text{
+  color:#d4af37;
+  font-size:clamp(11px,2.4vw,20px);
+  font-weight:900;
+  text-shadow:
+    0 0 12px #d4af37,
+    0 0 35px black;
+  margin-top:clamp(5px,1.5vw,10px);
+  line-height:1.4;
+}
+
+.center-title{
+  flex:1;
+  text-align:center;
+  padding-top:clamp(18px,5vw,35px);
+}
+
+.main-title{
+  font-size:clamp(30px,8vw,64px);
+  font-weight:900;
+  color:#d4af37;
+  text-shadow:
+    0 0 12px #d4af37,
+    0 0 35px black;
+}
+
+.fancy-divider{
+  color:#d4af37;
+  font-size:clamp(16px,3.5vw,26px);
+  margin:clamp(5px,1vw,8px) 0;
+  text-shadow:0 0 12px black;
+}
+
+.branch-title{
+  color:#d4af37;
+  font-size:clamp(20px,5vw,34px);
+  font-weight:900;
+  text-shadow:0 0 15px black;
+}
+
+.center-content{
+  position:absolute;
+  top: 90%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+.start-phrases{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(8px,3vw,18px);
+  direction:rtl;
+  color:#d6a12b;
+  font-size:clamp(13px,3vw,22px);
+  font-weight:bold;
+  width:max-content;
+  max-width:90vw;
+  margin-top: 30px;
+}
+
+.phrase{
+  display:flex;
+  align-items:center;
+  gap:clamp(4px,1vw,8px);
+  white-space:nowrap;
+}
+
+.icon{
+  font-size:clamp(22px,5vw,34px);
+  color:black;
+}
+
+.divider{
+  width:2px;
+  height:clamp(28px,7vw,45px);
+  background:linear-gradient(to bottom,transparent,#d6a12b,transparent);
+}
+
+.start-btn{
+  position:absolute;
+  margin-bottom: 30px;
+  bottom:clamp(35px,8vh,60px);
+  left:50%;
+  transform:translateX(-50%);
+  text-decoration:none;
+  background:black;
+  color:#8b6f00;
+  padding:clamp(10px,2.5vw,15px) clamp(35px,8vw,55px);
+  border-radius:10px;
+  font-size:clamp(22px,5vw,40px);
+  font-weight:bolder;
+  border:1px solid #d4af37;
+  box-shadow:
+    0 0 0 3px black,
+    0 0 0 7px #d4af37,
+    0 0 20px black;
+  transition:0.3s;
+  white-space:nowrap;
+}
+
+.start-btn:hover{
+  transform:translateX(-50%) scale(1.06);
+}
+
+.container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+@media (max-width:600px){
+  body{
+    background-position:center;
+  }
+
+  .overlay{
+    padding-top:22px;
+  }
+
+  .center-content{
+    top:76%;
+  }
+
+  .start-btn{
+    bottom:25px;
+  }
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+.register-btn{
+  position:absolute;
+  top: clamp(12px,3vh,24px);
+  left: clamp(12px,3vw,24px);
+  background: transparent;
+  color:#d4af37;
+  border: 2px solid #d4af37;
+  border-radius: 10px;
+  padding: clamp(7px,1.5vw,11px) clamp(14px,3vw,22px);
+  font-size: clamp(13px,2.5vw,17px);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(212,175,55,0.35);
+  transition: 0.25s;
+  z-index: 10;
+  white-space: nowrap;
+}
+.register-btn:hover{
+  background: rgba(212,175,55,0.15);
+  box-shadow: 0 0 22px rgba(212,175,55,0.6);
+}
+
+.modal-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.72);
+  z-index:100;
+  justify-content:center;
+  align-items:center;
+  padding: 16px;
+}
+.modal-backdrop.open{ display:flex; }
+
+.modal-card{
+  background: linear-gradient(160deg,#0d0d0d,#1a1200);
+  border: 2px solid #d4af37;
+  border-radius: 18px;
+  padding: clamp(22px,5vw,40px);
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 0 40px rgba(212,175,55,0.3);
+  color: white;
+  position: relative;
+  animation: modalIn 0.3s ease;
+}
+@keyframes modalIn{
+  from{ opacity:0; transform:scale(0.92) translateY(20px); }
+  to{   opacity:1; transform:scale(1)   translateY(0);     }
+}
+
+.modal-close{
+  position:absolute;
+  top:14px; left:16px;
+  background:none;
+  border:none;
+  color:#d4af37;
+  font-size:22px;
+  cursor:pointer;
+  line-height:1;
+}
+
+.modal-title{
+  text-align:center;
+  font-size: clamp(18px,4vw,24px);
+  color:#d4af37;
+  margin-bottom: 22px;
+  font-weight:900;
+  text-shadow: 0 0 12px rgba(212,175,55,0.5);
+}
+
+/* ── Form Fields ── */
+.field-group{
+  margin-bottom: 16px;
+  text-align:right;
+}
+.field-group label{
+  display:block;
+  font-size: 13px;
+  color:#c9a227;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+.field-group input,
+.field-group textarea{
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #555;
+  background: rgba(255,255,255,0.07);
+  color: white;
+  font-size: 15px;
+  font-family: inherit;
+  direction: rtl;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+  resize: none;
+}
+.field-group input:focus,
+.field-group textarea:focus{
+  outline:none;
+  border-color: #d4af37;
+  box-shadow: 0 0 10px rgba(212,175,55,0.25);
+}
+
+/* ── Submit button ── */
+.submit-btn{
+  width:100%;
+  padding: 13px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg,#b8860b,#d4af37,#b8860b);
+  color: #0d0d0d;
+  font-size: clamp(15px,3vw,18px);
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 0 18px rgba(212,175,55,0.4);
+}
+.submit-btn:hover{ filter:brightness(1.12); }
+.submit-btn:disabled{ opacity:0.5; cursor:default; }
+
+/* ── Status Message ── */
+.form-status{
+  text-align:center;
+  margin-top:12px;
+  font-size:14px;
+  min-height:20px;
+}
+.form-status.success{ color:#4cff8a; }
+.form-status.error  { color:#ff6b6b; }
+</style>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init({ publicKey: "_Oxhii5qoJJmUYvXj" });
+  })();
+</script>
+</head>
+
+<body>
+<div class="container">
+  <div class="overlay">
+
+
+    <div class="top-area">
+
+      <div class="logo-box">
+        <img src="./images/Logo Kashaf.png" alt="شعار الكشافة">
+        <div class="logo-text">جمعية كشافة الرسالة الإسلامية</div>
+      </div>
+
+      <div  class="logo-box">
+        <img src="images\logoo.png" class="main-title-img">
+        <div class="fancy-divider">✦━━━━━━✦</div>
+        <div class="branch-title">الفوج العاملي الخرايب</div>
+        <div class="branch-title">قطيع الاشبال</div>
+
+      </div>
+
+      <div class="logo-box">
+        <img src="./images/amal.png" alt="حركة أمل">
+        <div class="logo-text">حركة أمل</div>
+      </div>
+
+    </div>
+<div class="center-content">
+    <a href="#" class="start-btn" onclick="openModal(); return false;">ابدأ المسابقة</a>
+
+  <div class="start-phrases">
+  <div class="phrase">
+    <span class="icon">🏮</span>
+    <span>قيمنا تهدينا</span>
+  </div>
+  <div class="divider"></div>
+  <div class="phrase">
+    <span class="icon">🖤</span>
+    <span>عهدنا باقي</span>
+  </div>
+  <div class="divider"></div>
+  <div class="phrase">
+    <span class="icon"></span>
+    <span>على درب الحسين🚩</span>
+  </div>
+</div>
+
+
+  
+</div>
+
+<div class="modal-backdrop" id="regModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-title">📋 سجّل معلوماتك قبل المشاركة</div>
+
+    <div class="field-group">
+      <label>الاسم الكامل</label>
+      <input type="text" id="reg-name" placeholder="أدخل اسمك الثلاثي">
+    </div>
+
+    <div class="field-group">
+      <label>اسم الفوج</label>
+      <textarea type="text" id="reg-desc" placeholder="ادخل اسم الفوج"></textarea>
+    </div>
+
+    <button class="submit-btn" id="sendBtn" onclick="startGame()">ابدا المسابقة </button>
+    
+    <div class="form-status" id="formStatus"></div>
+  </div>
+
+
+  <audio id="bgMusic" src="audios/latmeyah.mp3"></audio>
+</div>
+
+<script>
+function openModal(){
+  document.getElementById("regModal").classList.add("open");
+  document.getElementById("formStatus").textContent = "";
+  document.getElementById("formStatus").className = "form-status";
+}
+function closeModal(){
+  document.getElementById("regModal").classList.remove("open");
+}
+
+document.getElementById("regModal").addEventListener("click", function(e){
+  if(e.target === this) closeModal();
+});
+
+function startGame(){
+  const name = document.getElementById("reg-name").value.trim();
+  const desc = document.getElementById("reg-desc").value.trim();
+  const status = document.getElementById("formStatus");
+
+  if(!name){
+    status.textContent = " يرجى تعبئة الاسم العنصر واسم الفوج.";
+    status.className   = "form-status error";
+    return;
+  }
+
+  // Save info so game.html can read it after the quiz
+  sessionStorage.setItem("player_name", name);
+  sessionStorage.setItem("player_desc", desc || "لا يوجد");
+
+  window.location.href = "loading.html";
+}
+
+
+
+</script>
+
+</body>
+</html>

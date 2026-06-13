@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسابقة كربلاء للأطفال</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function(){ emailjs.init({ publicKey: "_Oxhii5qoJJmUYvXj" }); })();
+</script>
+<style>
+
+body{
+margin:0;
+font-family:Tahoma,sans-serif;
+background-size:cover;
+max-height: 88vh;
+background-position:center;
+background-repeat:no-repeat;
+transition:0.5s;
+display:flex;
+justify-content:center;
+align-items:flex-start;
+
+
+
+animation: fadeIn 1s ease;
+}
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 4;
+    }
+}
+
+.container{
+width:80%;
+max-width:500px;
+margin-top: 10px;
+margin-bottom: 10px;
+height: 100vh;
+max-height: 90vh;
+background:rgba(0,0,0,0.35);
+padding:12px;
+border-radius:15px;
+text-align:center;
+color:white;
+border: 8px solid rgba(214,178,63,0.35);
+box-shadow: 0 0 15px
+rgba(214,178,63,0.15);
+}
+
+h1{
+color: #c9c9c9;
+text-align: center;
+font-size: 20px;
+font-family: 'aref ruqaa',serif;
+margin-bottom: 15px;
+text-shadow: 0 0 6px rgba(0,0,0,0.8);
+}
+
+#question{
+font-size:24px;
+margin:20px 0;
+margin-bottom: 10px;
+}
+
+.answer{
+width:100%;
+padding:18px;
+margin:8px 0;
+font-size:14px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+}
+
+.answer:hover{
+opacity:0.9;
+}
+
+#nextBtn{
+display:none;
+padding:12px 25px;
+font-size:18px;
+background:green;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#score{
+color:gold;
+font-size:22px;
+margin-top:15px;
+}
+
+.top-org{
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    line-height: 1.5;
+    text-shadow:
+        0 0 8px rgba(0,0,0,0.9),
+      ;
+    margin-bottom: 10px;
+}
+.muharam{
+    font-size: 30px;
+    color: #d6b23f;
+    margin-bottom: 8px;
+}
+.hashtag{
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 32px;
+    margin-top: 5px;
+    font-weight: 700;
+    color: #d6b23f;
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow:
+        0 0 8px rgba(0,0,0,0.9);
+ animation: glow 2.5s infinite alternate;       
+}
+.question{font-size: 20px;
+    margin-top: 10px;
+}
+.answer{
+    margin-top: 10px;
+    gap: 12px;
+}
+button{
+    padding: 14px;
+    font-size: 10px;
+}
+@keyframes glow{
+    from{
+        text-shadow: 0 0 8px 
+        rgba(214,178,63,0.4);
+    }
+    to{
+
+        text-shadow: 0 0 25px 
+         rgba(214,178,63,0.8),
+         0 0 15px
+        rgba(214,178,63,0.5);
+    }
+}
+.correct-animation{
+    animation: correctPulse 0.6s ease;
+}
+
+.wrong-animation{
+    animation: wrongShake 0.5s ease;
+}
+
+@keyframes correctPulse{
+
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.08);
+        box-shadow: 0 0 20px rgba(0,255,120,0.8);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+
+}
+
+@keyframes wrongShake{
+
+    0%{ transform: translateX(0); }
+
+    25%{ transform: translateX(-8px); }
+
+    50%{ transform: translateX(8px); }
+
+    75%{ transform: translateX(-8px); }
+
+    100%{ transform: translateX(0); }
+
+}
+
+
+.muharam-row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    margin-bottom:10px;
+}
+
+.small-logo{
+    width:55px;
+    height:auto;
+    opacity:0.95;
+    filter: drop-shadow(0 0 6px rgba(255,215,0,0.5));
+}
+
+.logo-img:hover{
+    transform:scale(1.05);
+}
+body{
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: black;
+}
+.container{
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+}
+.background{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>
+</head>
+
+<body>
+
+<img class="background" src="images/background.png.jpeg" alt="">
+
+
+<div class="container">
+
+
+
+<div class="top-org">
+   
+<div class="muharam-row">
+
+    <img src="images/Logo Kashaf.png" class="small-logo">
+    <img src="images/logoo.png" class="small-logo">
+    <!-- <div class="muharam"></div> -->
+
+    <img src="images/amal.png" class="small-logo">
+
+</div>
+
+
+    <div>جمعية_كشافة_الرسالة_الاسلامية</div>
+    <div>المنطقة_الخامسة</div>
+    <div>الفوج_العاملي_الخرايب(قطيع-الاشبال)</div>
+</div>
+
+<div class="hashtag">
+    محرم 1448هـ.
+</div>
+<h1>🏴رحلة في درب الحسين🏴</h1>
+
+
+<div id="question"></div>
+
+<div id="answers"></div>
+
+
+<div id="score"></div>
+
+</div>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="audios/latmeyah.mp3">
+</audio>
+
+
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("load", () => {
+    const music = document.getElementById("bgMusic");
+
+    music.volume = 1;
+
+    if(localStorage.getItem("musicPlaying")) {
+        music.play();
+    }
+
+    document.addEventListener("click", () => {
+        music.play();
+    }, { once: true });
+});
+</script>
+
+
+<script>
+
+const backgrounds = [
+  'images/photo.png',
+  'images/photo2.png',
+  'images/photo3.png',
+  'images/photo4.png',
+  'images/photo5.png'
+];
+
+const questions = [
+  {
+    question:"من هو قائد ثورة كربلاء؟",
+    answers:["الإمام علي(ع)","الإمام الحسين(ع)","الإمام الحسن(ع)"],
+    correct:1
+  },
+  {
+    question:"في أي دولة تقع كربلاء؟",
+    answers:["اليمن","لبنان","العراق"],
+    correct:2
+  },
+  {
+    question:"من هو أخ الإمام الحسين(ع)؟",
+    answers:["الإمام المهدي(ع)","الإمام الحسن(ع)","الإمام الصادق(ع)"],
+    correct:1
+  },
+  {
+    question:"من حمل راية الإمام الحسين(ع)؟",
+    answers:["ابو الفضل العباس","القاسم","علي الأكبر"],
+    correct:0
+  },
+  {
+    question:"من القاب الامام الحسين ع",
+    answers:["ابا الفضل-قمر بني","السجاد-الباقر","الشهيد-الغريب-سيد الشهداء"],
+    correct:2
+  },
+
+
+{
+question:"من هو الامام الثاني عشر الذي ننتظره؟",
+answers:["الامام الكاظم(ع)","الامام المهدي(عج)","الامام الصادق(ع)"],
+correct:1
+},
+
+{
+question:"كم كان عدد أصحاب الإمام الحسين(ع) تقريباً؟ حسب الروايات",
+answers:["50","72","1000"],
+correct:1
+},
+
+{
+question:"في أي يوم وقعت المعركة؟",
+answers:["شهر رمضان","عاشوراء","عيد الأضحى"],
+correct:1
+},
+
+{
+question:"ما اسم والدة الإمام الحسين(ع)؟",
+answers:["السيدة ام البنين(ع)","السيدة خديجة(ع)","السيدة فاطمة الزهراء (ع)"],
+correct:2
+},
+
+{
+question:"من هو والد الإمام الحسين(ع)？",
+answers:["الإمام علي(ع)","الإمام الحسن(ع)","العباس(ع)"],
+correct:0
+},
+
+{
+question:"من هو ابن الإمام الحسين(ع) الأكبر؟",
+answers:["القاسم","علي الاكبر","جعفر"],
+correct:1
+},
+
+{
+question:"ما لون الرايات في عاشوراء غالباً؟",
+answers:["الأسود","الأخضر","الأبيض"],
+correct:0
+},
+
+{
+question:"من هي أخت الإمام الحسين(ع)؟",
+answers:["السيدة فاطمة(ع)","السيدة خديجة(ع)","السيدة زينب(ع)"],
+correct:2
+},
+
+{
+question:"كم إماماً لدى المسلمين الشيعة؟",
+answers:["12","10","14"],
+correct:0
+},
+
+{
+question:"من هو بطل السقّاية في كربلاء؟",
+answers:["العباس","القاسم","مسلم بن عقيل"],
+correct:0
+},
+{
+question:"ما اسم ابنة الإمام الحسين(ع) المشهورة في كربلاء؟",
+answers:["السيدة زينب(ع)","السيدة سكينة(ع)","السيدة أم كلثوم"],
+correct:1
+},
+
+{
+question:"من هو ابن الإمام الحسن(ع) الذي استشهد في كربلاء؟",
+answers:["العباس","علي الأكبر","القاسم"],
+correct:2
+},
+
+{
+question:"ما اسم المدينة التي وقعت فيها المعركة؟",
+answers:["كربلاء","النجف","الكوفة"],
+correct:0
+},
+
+{
+question:"من كان قائد جيش الإمام الحسين(ع)؟",
+answers:["الإمام الحسين(ع)","العباس","علي الأكبر"],
+correct:0
+},
+
+{
+question:"أي شهر هجري تقع فيه عاشوراء؟",
+answers:["رجب","محرم","رمضان"],
+correct:1
+},
+
+{
+question:"كم يومًا استمرت رحلة الإمام الحسين نحو كربلاء تقريبًا؟",
+answers:["يوم واحد","عدة ايام","شهراً كاملاً"],
+correct:1
+},
+
+{
+question:"ما اسم والد العباس؟",
+answers:["الإمام المهدي","الإمام الحسن","الإمام علي"],
+correct:2
+},
+
+{
+question:"ما اسم أم العباس(ع)؟",
+answers:["السيدة نرجس(ع)","فاطمة الزهراء(ع)","ام البنين(ع)"],
+correct:2
+},
+
+{
+question:"من هو الإمام بعد الإمام الحسين(ع)؟",
+answers:["الإمام زين العابدين(ع)","الإمام الباقر(ع)","الإمام الصادق(ع)"],
+correct:0
+},
+
+{
+question:"بماذا اشتهر العباس(ع)؟",
+answers:["الطب","التجارة","الشجاعة"],
+correct:2
+},
+
+{
+question:"ما اسم ابن الإمام الحسين الذي نجا من المعركة؟",
+answers:["علي الاكبر(ع)","زين العابدين(ع)","عبد الله الرضيع"],
+correct:1
+},
+
+{
+question:"في أي شهر يبدأ العام الهجري؟",
+answers:["رمضان","محرم","شوال"],
+correct:1
+},
+
+{
+question:"الى اين نذهب في عاشوراء؟",
+answers:["مشاهدة كرة القدم","الذهاب الى الحج","للاستماع الى المجالس"],
+correct:2
+},
+
+{
+question:"من كان يُلقب بقمر بني هاشم؟",
+answers:["العباس(ع)","القاسم","مسلم بن عقيل"],
+correct:0
+},
+
+{
+question:"ما الهدف من ثورة الإمام الحسين(ع)؟",
+answers:["من اجل السلطة",
+        "جمع المال",
+        "لطلب الاصلاح في امة جده رسول الله(ص)"],
+correct:2
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const correctSound = document.getElementById("correctSound");
+const wrongSound = document.getElementById("wrongSound");
+const bgSound = document.getElementById("bgSound");
+
+function changeBackground(){
+  const randomBg = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+  document.body.style.backgroundImage = `url('${randomBg}')`;
+}
+
+function loadQuestion(){
+  answered = false;
+  changeBackground();
+
+  const q = questions[currentQuestion];
+
+  questionEl.innerHTML =
+    `${currentQuestion + 1} / ${questions.length}<br><br>${q.question}`;
+
+  answersEl.innerHTML = "";
+
+
+  q.answers.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.className = "answer";
+    btn.innerText = answer;
+
+    btn.onclick = function(){
+      checkAnswer(index);
+    };
+
+    answersEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(index){
+  if(answered) return;
+  answered = true;
+
+  const q = questions[currentQuestion];
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach(btn => btn.disabled = true);
+
+  if(index === q.correct){
+    score++;
+
+    correctSound.currentTime = 0;
+    correctSound.volume = 0.10;
+    correctSound.play();
+
+    buttons[index].style.background = "green";
+    buttons[index].style.color = "white";
+  }else{
+    wrongSound.currentTime = 0;
+    wrongSound.volume = 0.10;
+    wrongSound.play();
+
+    buttons[index].style.background = "red";
+    buttons[index].style.color = "white";
+
+    buttons[q.correct].style.background = "green";
+    buttons[q.correct].style.color = "white";
+  }
+
+  setTimeout(nextQuestion, 500);
+}
+
+function nextQuestion(){
+  currentQuestion++;
+
+  if(currentQuestion < questions.length){
+    loadQuestion();
+  }else{
+    showResult();
+  }
+}
+
+function showResult(){
+
+  const rank = "اشبال عاشوراء";
+
+  document.querySelector(".container").innerHTML = `
+    <h1>انتهت المسابقة</h1>
+    <p style="font-size:20px; color:#d4af37; margin:10px 0;">شكراً على المشاركة وماجورا وجعلنا الله من الخدام والزائرين لابي عبد الله الحسين ع 🙏</p>
+  <p style="font-size:24px; color:#c0c0c0; margin:8px 0;">
+  هيا لنقرا الزيارة:<br>
+  السلام على الحسين<br>
+  وعلى علي ابن الحسين<br>
+  وعلى اولاد الحسين<br>
+  وعلى اصحاب الحسين
+  </p>
+    <h2>النتيجة: ${score} / ${questions.length}</h2>`;
+
+  const name = sessionStorage.getItem("player_name") || "غير معروف";
+
+  const desc = sessionStorage.getItem("player_desc")  || "لا يوجد";
+
+  try {
+    emailjs.send("service_tar3omm", "template_x44bdw4", {
+      to_email : "ahaniali901@gmail.com",
+      message  :
+        `📋 نتيجة اللعبة - رحلة في درب الحسين\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `👤 الاسم: ${name}\n` +
+        `🏴 اسم الفوج: ${desc}\n` +
+        `✅ العلامة النهائية: ${score} / ${questions.length}\n` +
+        `🏅 التقييم: ${rank}\n` +
+        `━━━━━━━━━━━━━━━━━━━━`
+    }).catch(() => {});
+  } catch(e) {}
+}
+
+document.addEventListener("click", () => {
+  bgSound.volume = 0.10;
+  bgSound.play();
+}, { once:true });
+
+loadQuestion();
+
+// Redirect to index if user refreshes the game page directly
+if(sessionStorage.getItem("player_name") === null){
+  window.location.href = "index.html";
+}
+
+
+</script>
+
+</body>
+</html>
